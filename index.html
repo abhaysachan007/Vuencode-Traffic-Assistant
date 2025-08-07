@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Traffic Assistant Chat</title>
+    <style>
+      #chat-box {
+        border: 1px solid #ccc;
+        height: 300px;
+        overflow-y: auto;
+        padding: 10px;
+        margin-bottom: 10px;
+      }
+      #message-input {
+        width: 70%;
+        padding: 5px;
+      }
+      #send-button {
+        padding: 5px 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="chat-box"></div>
+    <input type="text" id="message-input" placeholder="Type a message..." />
+    <button id="send-button">Send</button>
+
+    <script>
+      const chatBox = document.getElementById("chat-box");
+      const messageInput = document.getElementById("message-input");
+      const sendButton = document.getElementById("send-button");
+      let lastEventTime = null;
+
+      function addMessage(message, isUser = false) {
+        const messageDiv = document.createElement("div");
+        messageDiv.innerHTML =
+          (isUser ? "You: " : "Assistant: ") + message.replace(/\n/g, "<br>");
+        messageDiv.style.textAlign = isUser ? "right" : "left";
+        messageDiv.style.margin = "5px 0";
+        chatBox.appendChild(messageDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+
+      function handleResponse(message) {
+        message = message.toLowerCase();
+        if (message.includes("check traffic events")) {
+          fetch("http://localhost:8000/analyze-video")
+            .then((response) => {
+              if (!response.ok)
+                throw new Error(`HTTP error! Status: ${response.status}`);
+              return response.json();
+            })
+            .then((data) => {
+              addMessage(data.summary || "No events to report.");
+              const match = data.summary.match(/\d+\.\d+/);
+              if (match) {
+                lastEventTime = match[0];
+                addMessage("Ask 'Tell me more about an event' for details.");
+              }
+            })
+            .catch((error) =>
+              addMessage("Error fetching traffic events: " + error.message)
+            );
+        } else if (message.includes("how many persons you detect")) {
+          fetch("http://localhost:8000/analyze-video")
+            .then((response) => {
+              if (!response.ok)
+                throw new Error(`HTTP error! Status: ${response.status}`);
+              return response.json();
+            })
+            .then((data) => {
+              const count = data.counts.person || 0;
+              addMessage(`I detected ${count} person(s).`);
+            })
+            .catch((error) =>
+              addMessage("Error fetching person count: " + error.message)
+            );
+        } else if (message.includes("how many cars you detect")) {
+          fetch("http://localhost:8000/analyze-video")
+            .then((response) => {
+              if (!response.ok)
+                throw new Error(`HTTP error! Status: ${response.status}`);
+              return response.json();
+            })
+            .then((data) => {
+              const count = data.counts.car || 0;
+              addMessage(`I detected ${count} car(s).`);
+            })
+            .catch((error) =>
+              addMessage("Error fetching car count: " + error.message)
+            );
+        } else if (message.includes("tell me more about an event")) {
+          if (lastEventTime) {
+            addMessage(
+              `Details for event at ${lastEventTime}s: A movement or crossing was detected. Check the summary for specifics.`
+            );
+          } else {
+            addMessage(
+              "Please use 'Check traffic events' first to set an event context."
+            );
+          }
+        } else if (message.includes("help")) {
+          addMessage(
+            'Commands: "Check traffic events" for summary, "How many persons you detect", "How many cars you detect", "Tell me more about an event", "Help" for this message.'
+          );
+        } else {
+          addMessage(
+            'Unknown command. Try "Check traffic events", "How many persons you detect", "How many cars you detect", "Tell me more about an event", or "Help".'
+          );
+        }
+      }
+
+      sendButton.addEventListener("click", () => {
+        const message = messageInput.value.trim();
+        if (message) {
+          addMessage(message, true);
+          handleResponse(message);
+          messageInput.value = "";
+        }
+      });
+
+      messageInput.addEventListener("keypress", (event) => {
+        if (event.key === "Enter") {
+          sendButton.click();
+        }
+      });
+    </script>
+  </body>
+</html>

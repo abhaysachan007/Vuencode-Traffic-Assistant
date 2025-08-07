@@ -1,0 +1,23 @@
+Summary of events:
+- At 00:00, A pedestrian crossed unsafely at 0.3s.
+- At 00:00, A pedestrian crossed unsafely at 0.5s.
+- At 00:00, A pedestrian crossed unsafely at 0.7s.
+- At 00:00, A pedestrian crossed unsafely at 0.9s.
+- At 00:01, A pedestrian crossed unsafely at 1.6s.
+- At 00:01, A pedestrian crossed unsafely at 1.8s.
+- At 00:02, A pedestrian crossed unsafely at 2.0s.
+- At 00:02, A pedestrian crossed unsafely at 2.3s.
+- At 00:02, A pedestrian crossed unsafely at 2.5s.
+- At 00:02, A pedestrian crossed unsafely at 2.9s.
+- At 00:03, A pedestrian crossed unsafely at 3.1s.
+- At 00:03, A pedestrian crossed unsafely at 3.4s.
+- At 00:03, A pedestrian crossed unsafely at 3.6s.
+- At 00:03, A pedestrian crossed unsafely at 3.8s.
+- At 00:03, A pedestrian crossed unsafely at 4.0s.
+- At 00:04, A pedestrian crossed unsafely at 4.2s.
+- At 00:04, A pedestrian crossed unsafely at 4.6s.
+- At 00:04, A pedestrian crossed unsafely at 4.8s.
+- At 00:04, A pedestrian crossed unsafely at 5.0s.
+- At 00:05, A pedestrian crossed unsafely at 5.3s.
+- At 00:05, A pedestrian crossed unsafely at 5.5s.
+- At 00:05, A pedestrian crossed unsafely at 5.7s.
